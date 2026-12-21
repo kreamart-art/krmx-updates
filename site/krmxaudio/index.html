@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KRMX CONNECT · KRMX Audio</title>
+<meta name="description" content="KRMX CONNECT is de centrale hub van je studio: hardware koppelen, presets tussen DAW's omzetten en alle KRMX-plugins installeren en bijwerken.">
+<meta name="theme-color" content="#050506">
+<meta property="og:title" content="KRMX CONNECT">
+<meta property="og:description" content="De centrale hub van je studio. Hardware, presets en alle KRMX-plugins in één app.">
+<meta property="og:image" content="https://krmxaudio.artnomad.nl/img/selector.webp">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #050506;
+    --ink-2: #0c0c0e;
+    --panel: #121215;
+    --line: #232328;
+    --text: #f2f1ee;
+    --soft: #a6a5a8;
+    --dim: #6c6b70;
+    --red: #ff2d45;
+    --red-deep: #b3001b;
+    --display: "Michroma", "Eurostile", sans-serif;
+    --body: "Barlow", -apple-system, "Helvetica Neue", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { background: var(--ink); scroll-behavior: smooth; }
+  body { color: var(--text); font-family: var(--body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  ::selection { background: var(--red); color: #fff; }
+
+  /* film grain over everything, very quiet */
+  body::after {
+    content: ""; position: fixed; inset: -50%; z-index: 100; pointer-events: none; opacity: .055;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    animation: grain 1.2s steps(6) infinite;
+  }
+  @keyframes grain { 0%{transform:translate(0,0)} 25%{transform:translate(-3%,2%)} 50%{transform:translate(2%,-3%)} 75%{transform:translate(-2%,-1%)} 100%{transform:translate(0,0)} }
+
+  .wrap { width: min(1240px, 100% - 48px); margin: 0 auto; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--red); }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: .04em; line-height: 1.15; }
+  h2 { font-size: clamp(26px, 3.6vw, 44px); margin-top: 18px; }
+  .lead { color: var(--soft); font-size: clamp(17px, 1.6vw, 20px); max-width: 640px; margin-top: 20px; }
+
+  /* header */
+  header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .4s, border-color .4s; border-bottom: 1px solid transparent; }
+  header.solid { background: rgba(5,5,6,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
+  header .wrap { height: 72px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 8px; }
+  .brand span { font-family: var(--display); font-size: 13px; letter-spacing: .22em; }
+  nav { display: flex; gap: 32px; align-items: center; }
+  nav a { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: var(--soft); transition: color .2s; }
+  nav a:hover { color: var(--text); }
+  @media (max-width: 820px) { nav a:not(.btn) { display: none; } }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px; padding: 17px 28px; text-decoration: none;
+    font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: #fff;
+    background: linear-gradient(180deg, #ff3b52, #d6001f); border: 1px solid #ff5a6c;
+    box-shadow: 0 0 0 1px rgba(255,45,69,.25), 0 10px 40px -8px rgba(255,45,69,.65), inset 0 1px 0 rgba(255,255,255,.25);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(255,45,69,.4), 0 14px 52px -6px rgba(255,45,69,.85), inset 0 1px 0 rgba(255,255,255,.3); }
+  .btn svg { width: 16px; height: 16px; }
+  nav .btn { padding: 11px 18px; font-size: 11px; }
+  .btn.ghost { background: transparent; border-color: var(--line); box-shadow: none; color: var(--text); }
+  .btn.ghost:hover { border-color: var(--soft); }
+
+  /* hero */
+  .hero { position: relative; padding: 150px 0 0; text-align: center; isolation: isolate; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: 900px; z-index: -1;
+    background:
+      radial-gradient(60% 50% at 50% 8%, rgba(255,45,69,.30), transparent 70%),
+      radial-gradient(40% 30% at 85% 30%, rgba(179,0,27,.22), transparent 70%),
+      linear-gradient(115deg, transparent 46%, rgba(255,45,69,.10) 50%, transparent 54%);
+  }
+  .hero .logo { width: min(620px, 86vw); margin: 18px auto 0; filter: drop-shadow(0 0 40px rgba(255,45,69,.35)); }
+  .hero h1 { font-size: clamp(18px, 2vw, 24px); letter-spacing: .32em; text-transform: uppercase; color: var(--soft); margin-top: 26px; }
+  .hero .lead { margin: 22px auto 0; text-align: center; }
+  .cta { margin-top: 40px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .meta { margin-top: 18px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--dim); }
+
+  /* the signature: the app on a lit stage */
+  .stage { position: relative; margin: 80px auto 0; width: min(1320px, 100% - 32px); perspective: 2200px; }
+  .stage::before {
+    content: ""; position: absolute; left: 8%; right: 8%; bottom: -6%; height: 40%; z-index: -1;
+    background: radial-gradient(50% 60% at 50% 50%, rgba(255,45,69,.55), transparent 70%); filter: blur(40px);
+  }
+  .screen {
+    border-radius: 14px; overflow: hidden; border: 1px solid #2c2c32;
+    box-shadow: 0 50px 120px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.03), 0 0 80px -20px rgba(255,45,69,.45);
+    transform: rotateX(14deg) scale(.96); transform-origin: 50% 100%;
+    transition: transform 1.4s cubic-bezier(.2,.7,.1,1);
+  }
+  .stage.in .screen { transform: rotateX(0deg) scale(1); }
+  .screen img { width: 100%; aspect-ratio: 1672 / 941; }
+
+  section { padding: 140px 0 0; }
+
+  /* the two workspaces */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 56px; }
+  .work { position: relative; padding: 36px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(180deg, var(--panel), var(--ink-2)); overflow: hidden; }
+  .work::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, transparent, var(--red), transparent); opacity: .7; }
+  .work h3 { font-size: 22px; }
+  .work .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .24em; color: var(--dim); text-transform: uppercase; margin-top: 8px; }
+  .work ul { list-style: none; margin-top: 24px; display: grid; gap: 14px; }
+  .work li { padding-left: 26px; position: relative; color: var(--soft); }
+  .work li b { color: var(--text); font-weight: 600; }
+  .work li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--red); box-shadow: 0 0 10px var(--red); }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+
+  /* feature rows: text beside a screenshot */
+  .feature { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
+  .feature.flip { grid-template-columns: 7fr 5fr; }
+  .feature.flip .copy { order: 2; }
+  .shot { border-radius: 12px; overflow: hidden; border: 1px solid #2a2a30; box-shadow: 0 40px 90px -30px rgba(0,0,0,.9), 0 0 60px -25px rgba(255,45,69,.5); }
+  .shot img { width: 100%; aspect-ratio: 1672 / 941; }
+  .points { margin-top: 28px; display: grid; gap: 18px; }
+  .points div { border-left: 2px solid var(--line); padding-left: 18px; transition: border-color .3s; }
+  .points div:hover { border-color: var(--red); }
+  .points b { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 500; }
+  .points span { color: var(--soft); font-size: 16px; }
+  @media (max-width: 960px) { .feature, .feature.flip { grid-template-columns: 1fr; gap: 40px; } .feature.flip .copy { order: 0; } }
+
+  /* plugins */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 40px; }
+  .filters button {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--soft);
+    background: transparent; border: 1px solid var(--line); padding: 10px 16px; border-radius: 999px; cursor: pointer; transition: all .2s;
+  }
+  .filters button:hover { color: var(--text); border-color: var(--soft); }
+  .filters button[aria-pressed="true"] { color: #fff; border-color: var(--red); background: rgba(255,45,69,.12); box-shadow: 0 0 24px -6px rgba(255,45,69,.6); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 22px; margin-top: 28px; }
+  .card {
+    position: relative; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel);
+    transition: transform .35s cubic-bezier(.2,.7,.1,1), border-color .35s, box-shadow .35s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 60%, var(--line)); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--c) 70%, transparent); }
+  .card .pic { position: relative; aspect-ratio: 1240 / 698; overflow: hidden; background: #0a0a0c; }
+  .card .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.1,1); }
+  .card:hover .pic img { transform: scale(1.04); }
+  .card .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, var(--panel)); }
+  .card .body { padding: 6px 24px 24px; position: relative; }
+  .card .kind { font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--c); }
+  .card h3 { font-size: 22px; margin-top: 8px; }
+  .card p { color: var(--soft); font-size: 15.5px; margin-top: 10px; min-height: 3.2em; }
+  .card .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line);
+                font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; color: var(--dim); }
+  .card .foot .v { color: var(--text); }
+  .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2; background: var(--c); box-shadow: 0 0 18px var(--c); opacity: .85; }
+  .card[hidden] { display: none; }
+
+  /* install */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 56px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .step { padding: 32px 28px; background: var(--ink-2); border-right: 1px solid var(--line); }
+  .step:last-child { border-right: 0; }
+  .step .n { font-family: var(--display); font-size: 30px; color: var(--red); text-shadow: 0 0 20px rgba(255,45,69,.5); }
+  .step h3 { font-family: var(--mono); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; margin-top: 18px; }
+  .step p { color: var(--soft); font-size: 15.5px; margin-top: 10px; }
+  @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } .step:nth-child(2) { border-right: 0; } .step:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } .step { border-right: 0; border-bottom: 1px solid var(--line); } }
+  .note { margin-top: 24px; padding: 22px 26px; border: 1px solid var(--line); border-left: 2px solid var(--red); border-radius: 0 12px 12px 0; color: var(--soft); font-size: 15.5px; background: var(--ink-2); }
+  .note b { color: var(--text); font-weight: 600; }
+  code { font-family: var(--mono); font-size: 13px; color: var(--text); background: #18181c; border: 1px solid var(--line); padding: 2px 7px; border-radius: 4px; word-break: break-all; }
+
+  /* closing */
+  .final { text-align: center; padding: 160px 0 120px; position: relative; }
+  .final::before { content: ""; position: absolute; inset: 20% 10% 0; z-index: -1; background: radial-gradient(50% 50% at 50% 60%, rgba(255,45,69,.25), transparent 70%); }
+  .final h2 { font-size: clamp(30px, 4.4vw, 56px); }
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; color: var(--dim); text-transform: uppercase; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--text); }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1.1s ease, transform 1.1s cubic-bezier(.2,.7,.1,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    .screen { transform: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="KRMX CONNECT">
+      <img src="img/icon.png" alt="" width="34" height="34">
+      <span>KRMX AUDIO</span>
+    </a>
+    <nav>
+      <a href="#werkruimtes">Werkruimtes</a>
+      <a href="#plugins">Plugins</a>
+      <a href="#installeren">Installeren</a>
+      <a class="btn dl" href="https://github.com/kreamart-art/krmx-updates/releases/download/connect-1.1.0/KRMX-CONNECT-1.1.0-Installer.dmg">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">KRMX Audio presenteert</p>
+      <img class="logo" src="img/logo.webp" alt="KRMX CONNECT" width="1200" height="400">
+      <h1>De centrale hub van je studio</h1>
+      <p class="lead">Koppel je hardware, zet presets om tussen DAW's en installeer alle KRMX-plugins vanuit één app. CONNECT houdt ze daarna zelf up-to-date, en zichzelf ook.</p>
+      <div class="cta">
+        <a class="btn dl" href="https://github.com/kreamart-art/krmx-updates/releases/download/connect-1.1.0/KRMX-CONNECT-1.1.0-Installer.dmg">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>
+          Download voor macOS
+        </a>
+        <a class="btn ghost" href="#plugins">Bekijk de plugins</a>
+      </div>
+      <p class="meta"><span class="ver">Versie 1.1.0</span> · Apple Silicon en Intel · macOS 10.15 of nieuwer</p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="screen"><img src="img/selector.webp" alt="KRMX CONNECT opent met de keuze tussen de werkruimtes Studio en Products" width="1672" height="941"></div>
+    </div>
+  </div>
+
+  <section id="werkruimtes">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Twee werkruimtes</p>
+        <h2>Eén app. Je hardware én je plugins.</h2>
+        <p class="lead">CONNECT opent op een keuze. STUDIO is voor alles wat je aansluit, PRODUCTS voor alles wat je installeert. Wisselen kan altijd, je MIDI blijft gewoon doorlopen.</p>
+      </div>
+      <div class="split">
+        <div class="work reveal">
+          <h3>STUDIO</h3>
+          <p class="tag">Hardware en verbindingen</p>
+          <ul>
+            <li><b>Signal Network.</b> Zie live welk apparaat naar welke plugin stuurt.</li>
+            <li><b>MIDI Mapping.</b> Pads, knoppen en faders koppelen met een wizard en velocitykalibratie.</li>
+            <li><b>Profielen.</b> Kant-en-klaar voor de Akai MPD218 en MPC Sample, of je eigen apparaat.</li>
+            <li><b>Live Monitor en klok.</b> Elk MIDI-bericht zien, DAW-sync of een eigen klok.</li>
+          </ul>
+        </div>
+        <div class="work reveal">
+          <h3>PRODUCTS</h3>
+          <p class="tag">Installeren en bijwerken</p>
+          <ul>
+            <li><b>Installeren met één klik.</b> AU, VST3 en de losse app op de goede plek, zonder wachtwoord.</li>
+            <li><b>Altijd de nieuwste versie.</b> CONNECT kijkt zelf naar updates en vraagt het als er iets klaarstaat.</li>
+            <li><b>Gecontroleerd.</b> Elk pakket wordt nagerekend voordat er iets op je Mac komt.</li>
+            <li><b>Preset Bridge.</b> Effectketens tussen Logic Pro en Ableton Live omzetten.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap feature">
+      <div class="copy reveal">
+        <p class="eyebrow">Studio</p>
+        <h2>Zie waar je signaal heen gaat.</h2>
+        <p class="lead">Sluit een controller aan en CONNECT herkent hem. Het Signal Network laat zien welke pads naar PULSE, SMPLR of FLUX gaan, de Device Inspector vertelt de rest.</p>
+        <div class="points">
+          <div><b>Automatisch herkend</b><span>USB-MIDI-apparaten verschijnen vanzelf, met hun eigen profiel.</span></div>
+          <div><b>KRMX Link</b><span>KRMX-plugins melden zich bij CONNECT zodra ze in je DAW draaien.</span></div>
+        </div>
+      </div>
+      <div class="shot reveal"><img src="img/studio.webp" alt="De werkruimte Studio met het Signal Network en een Akai MPD218" loading="lazy" width="1672" height="941"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap feature flip">
+      <div class="copy reveal">
+        <p class="eyebrow">Preset Bridge</p>
+        <h2>Je vocal chain, in elke DAW.</h2>
+        <p class="lead">Bouwde je een keten in Logic en wil je hem in Ableton? Preset Bridge leest de keten, controleert per plugin wat mee kan en schrijft hem weg voor de andere DAW.</p>
+        <div class="points">
+          <div><b>Logic Pro en Ableton Live</b><span>Channel strips en Audio Effect Racks, met volgorde en instellingen.</span></div>
+          <div><b>Eerlijk rapport</b><span>Wat niet één op één over kan, zie je vooraf staan.</span></div>
+        </div>
+      </div>
+      <div class="shot reveal"><img src="img/bridge.webp" alt="Preset Bridge zet een vocal chain van Logic Pro om naar Ableton Live" loading="lazy" width="1672" height="941"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap feature">
+      <div class="copy reveal">
+        <p class="eyebrow">Products</p>
+        <h2>Al je plugins op één plank.</h2>
+        <p class="lead">In de werkruimte Products staat elke KRMX-plugin als kaart, met zijn eigen interface. Je ziet meteen wat er op je Mac staat, welke versie, en of er een update is.</p>
+        <div class="points">
+          <div><b>My Products</b><span>Wat je hebt, met per plugin de formaten AU, VST3 en App.</span></div>
+          <div><b>Install en Update</b><span>Een klik downloadt, controleert en installeert. Zonder wachtwoord.</span></div>
+          <div><b>Updates en Downloads</b><span>Nieuwe versies verschijnen vanzelf, met voortgang en snelheid.</span></div>
+        </div>
+      </div>
+      <div class="shot reveal"><img src="img/products.webp" alt="De werkruimte Products met alle KRMX-plugins en hun versies" loading="lazy" width="1672" height="941"></div>
+    </div>
+  </section>
+
+  <section id="plugins">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">De collectie</p>
+        <h2>Tien plugins. Allemaal via CONNECT.</h2>
+        <p class="lead">Elke plugin komt als AU, VST3 en losse app, gebouwd voor Apple Silicon en Intel. Installeren en bijwerken gaat vanuit de werkruimte Products.</p>
+      </div>
+      <div class="filters reveal" role="group" aria-label="Filter op soort">
+        <button type="button" data-f="all" aria-pressed="true">Alles</button>
+        <button type="button" data-f="instrument" aria-pressed="false">Instrumenten</button>
+        <button type="button" data-f="effect" aria-pressed="false">Effecten</button>
+        <button type="button" data-f="tool" aria-pressed="false">Tools</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="installeren">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Installeren</p>
+        <h2>In vier stappen aan de slag.</h2>
+      </div>
+      <div class="steps reveal">
+        <div class="step"><div class="n">01</div><h3>Download</h3><p>Haal de installer op en open de schijf.</p></div>
+        <div class="step"><div class="n">02</div><h3>Sleep</h3><p>Sleep KRMX CONNECT naar de map Applications.</p></div>
+        <div class="step"><div class="n">03</div><h3>Installeer</h3><p>Open CONNECT, kies PRODUCTS en klik INSTALL bij de plugins die je wilt.</p></div>
+        <div class="step"><div class="n">04</div><h3>Speel</h3><p>Herstart je DAW of laat hem opnieuw naar plugins zoeken.</p></div>
+      </div>
+      <p class="note reveal"><b>De eerste keer openen.</b> KRMX Audio heeft nog geen Apple-ontwikkelaarscertificaat, dus macOS vraagt een keer om bevestiging. Klik op Gereed, open Systeeminstellingen &gt; Privacy en beveiliging en kies bij KRMX CONNECT voor Open toch. Lukt dat niet, dan kan het ook in Terminal: <code>xattr -dr com.apple.quarantine "/Applications/KRMX CONNECT.app"</code></p>
+    </div>
+  </section>
+
+  <div class="final">
+    <div class="wrap reveal">
+      <p class="eyebrow">KRMX CONNECT</p>
+      <h2>Alles van KRMX.<br>Eén plek.</h2>
+      <div class="cta">
+        <a class="btn dl" href="https://github.com/kreamart-art/krmx-updates/releases/download/connect-1.1.0/KRMX-CONNECT-1.1.0-Installer.dmg">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>
+          Download voor macOS
+        </a>
+      </div>
+      <p class="meta"><span class="ver">Versie 1.1.0</span> · Apple Silicon en Intel · macOS 10.15 of nieuwer</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>KRMX Audio</span>
+    <span><a href="#top">Terug naar boven</a></span>
+  </div>
+</footer>
+
+<script>
+  const PLUGINS = [
+    { id: "pulse",     name: "PULSE",     kind: "instrument", label: "Drummachine",        c: "#ffa13a", text: "Een complete drummachine: pads, gelaagde sounddesign, een sequencer en een directe koppeling met je hardware." },
+    { id: "smplr",     name: "SMPLR",     kind: "instrument", label: "Sample slicer",      c: "#ff2d45", text: "Hakt een sample in tot 64 speelbare stukken. Met BPM-sync, vinyl- en stretchmodus en acht losse uitgangen." },
+    { id: "origin",    name: "ORIGIN",    kind: "instrument", label: "Hybride sampler",    c: "#8b5cff", text: "Vang elk geluid en speel het als instrument. Sampler en synthesizer in één." },
+    { id: "synr",      name: "SYNR",      kind: "instrument", label: "Synthesizer",        c: "#ff3a6e", text: "De synthesizer van de KRMX-collectie, voor bassen, leads en pads." },
+    { id: "forge",     name: "FORGE",     kind: "effect",     label: "Analoge kleur",      c: "#ff7a1a", text: "Maakt vlak digitaal geluid warm en levendig: een analoge kern, een ruisbed en vier macro's." },
+    { id: "mic-lab",   name: "MIC LAB",   kind: "effect",     label: "Microfoonmodellen",  c: "#ffb547", text: "Laat je microfoon klinken als een andere microfoon, in realtime." },
+    { id: "mouth",     name: "MOUTH",     kind: "effect",     label: "Talkbox",            c: "#ff5470", text: "Je stem of MIDI vormt een synth door een mond: klinkers, formanten, toonhoogte en beweging." },
+    { id: "backdraft", name: "BACKDRAFT", kind: "effect",     label: "Reverse reverb",     c: "#b06cff", text: "Een reverse-reverb-riser op tempo, die precies piekt waar je vocal inzet." },
+    { id: "root",      name: "ROOT",      kind: "tool",       label: "Toonsoortdetectie",  c: "#3fe0a0", text: "Hoort de toonsoort, geeft akkoorden als MIDI en helpt bij transponeren. Raakt je audio niet aan." },
+    { id: "pocket",    name: "POCKET",    kind: "tool",       label: "Groove-analyse",     c: "#4f9dff", text: "Meet tempo, beatfase en grid van een referentieloop. Steel het gevoel, niet het patroon." }
+  ];
+  const grid = document.getElementById("grid");
+  for (const p of PLUGINS) {
+    const a = document.createElement("article");
+    a.className = "card reveal";
+    a.dataset.kind = p.kind;
+    a.style.setProperty("--c", p.c);
+    a.innerHTML =
+      '<div class="pic"><img src="img/' + p.id + '.webp" alt="" loading="lazy" width="1240" height="698"></div>' +
+      '<div class="body"><div class="kind"></div><h3></h3><p></p>' +
+      '<div class="foot"><span>AU · VST3 · App</span><span class="v" data-id="' + p.id + '"></span></div></div>';
+    a.querySelector(".kind").textContent = p.label;
+    a.querySelector("h3").textContent = p.name;
+    a.querySelector("p").textContent = p.text;
+    a.querySelector("img").alt = p.name + ", " + p.label;
+    grid.appendChild(a);
+  }
+
+  // filters
+  document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    const f = b.dataset.f;
+    grid.querySelectorAll(".card").forEach(c => { c.hidden = f !== "all" && c.dataset.kind !== f; c.classList.add("in"); });
+  }));
+
+  // versions and the installer come from the manifest CONNECT itself reads
+  fetch("/connect/manifest.json", { cache: "no-cache" }).then(r => r.json()).then(m => {
+    for (const r of m.releases) {
+      if (r.productId === "connect") {
+        const url = "https://github.com/kreamart-art/krmx-updates/releases/download/connect-" + r.version + "/KRMX-CONNECT-" + r.version + "-Installer.dmg";
+        document.querySelectorAll("a.dl").forEach(a => a.href = url);
+        document.querySelectorAll(".ver").forEach(s => s.textContent = "Versie " + r.version);
+        continue;
+      }
+      const v = document.querySelector('.v[data-id="' + r.productId + '"]');
+      if (v) v.textContent = "v" + r.version;
+    }
+  }).catch(() => {});
+
+  // header turns solid after the hero starts to scroll
+  const header = document.querySelector("header");
+  const onScroll = () => header.classList.toggle("solid", scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // reveals and the app tilting upright
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
+                                      { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal, #stage").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
