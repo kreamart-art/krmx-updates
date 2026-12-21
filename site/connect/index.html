@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KRMX CONNECT - KRMX Audio</title>
+<meta name="description" content="KRMX CONNECT installeert en updatet de KRMX Audio-plugins op je Mac.">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg:#000; --fg:#fff; --muted:#a3a3a3; --border:#1f1f1f; --surface:#0a0a0a; --accent:#e10600; --accent-hover:#ff1a1a; }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-font-smoothing:antialiased; }
+  html, body { background:var(--bg); color:var(--fg); font-family:-apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif; font-size:15px; line-height:1.6; }
+  a { color:inherit; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 24px; }
+  header { border-bottom:1px solid var(--border); }
+  header .wrap { height:72px; display:flex; align-items:center; }
+  header img { height:28px; width:auto; }
+  .eyebrow { margin-top:72px; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); }
+  h1 { font-size:48px; line-height:1.05; letter-spacing:-.02em; margin-top:12px; }
+  .lead { margin-top:18px; color:var(--muted); font-size:17px; max-width:600px; }
+  .btn { display:inline-flex; align-items:center; gap:10px; margin-top:32px; padding:16px 26px; background:var(--accent); color:#fff;
+         text-decoration:none; font-size:12px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; }
+  .btn:hover { background:var(--accent-hover); }
+  .btn svg { width:16px; height:16px; }
+  .meta { margin-top:12px; font-size:12px; color:#737373; }
+  section { margin-top:64px; padding:28px; border:1px solid var(--border); background:var(--surface); }
+  h2 { font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-bottom:16px; }
+  ol { padding-left:20px; }
+  li { margin:8px 0; }
+  code { font-family:"SF Mono", Menlo, monospace; font-size:12.5px; background:#141414; border:1px solid var(--border); padding:2px 6px; }
+  .products { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:8px; }
+  .products div { border:1px solid var(--border); padding:10px 12px; font-size:13px; letter-spacing:.08em; }
+  .products span { display:block; color:#737373; font-size:11px; letter-spacing:0; }
+  footer { margin:64px 0 48px; color:#525252; font-size:12px; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="/smplr/krmx-logo-sm.webp" alt="KRMX Audio"></div></header>
+<main class="wrap">
+  <p class="eyebrow">KRMX Audio</p>
+  <h1>KRMX CONNECT</h1>
+  <p class="lead">Installeert, controleert en updatet alle KRMX-plugins op je Mac. Eén download, daarna regelt CONNECT de rest, ook zijn eigen updates.</p>
+  <a class="btn" id="dl" href="https://github.com/kreamart-art/krmx-updates/releases/download/connect-1.1.0/KRMX-CONNECT-1.1.0-Installer.dmg">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>
+    Download voor macOS
+  </a>
+  <p class="meta" id="ver">Versie 1.1.0 · Apple Silicon en Intel · macOS 10.15 of nieuwer</p>
+
+  <section>
+    <h2>Installeren</h2>
+    <ol>
+      <li>Open de gedownloade schijf en sleep <b>KRMX CONNECT</b> naar Applications.</li>
+      <li>Open CONNECT. Meldt je Mac dat de app niet gecontroleerd kan worden: klik op <b>Gereed</b>, ga naar
+          Systeeminstellingen &gt; Privacy en beveiliging en klik bij KRMX CONNECT op <b>Open toch</b>. Dat hoeft maar een keer.</li>
+      <li>Kies de werkruimte <b>PRODUCTS</b> en klik bij een product op <b>INSTALL</b>. Geen wachtwoord nodig.</li>
+      <li>Herstart je DAW of laat hem opnieuw naar plugins zoeken.</li>
+    </ol>
+    <p class="meta">Lukt stap 2 niet? In Terminal: <code>xattr -dr com.apple.quarantine "/Applications/KRMX CONNECT.app"</code></p>
+  </section>
+
+  <section>
+    <h2>Wat CONNECT kan installeren</h2>
+    <div class="products" id="products"></div>
+  </section>
+
+  <footer>KRMX Audio · AU, VST3 en losse app per product</footer>
+</main>
+<script>
+  // the product list and the newest CONNECT come from the same manifest CONNECT reads
+  fetch('manifest.json', { cache: 'no-cache' }).then(r => r.json()).then(m => {
+    const names = { 'mic-lab': 'MIC LAB' };
+    const box = document.getElementById('products');
+    for (const r of m.releases) {
+      if (r.productId === 'connect') {
+        document.getElementById('ver').textContent = 'Versie ' + r.version + ' · Apple Silicon en Intel · macOS 10.15 of nieuwer';
+        document.getElementById('dl').href = 'https://github.com/kreamart-art/krmx-updates/releases/download/connect-' + r.version + '/KRMX-CONNECT-' + r.version + '-Installer.dmg';
+        continue;
+      }
+      const d = document.createElement('div');
+      d.textContent = names[r.productId] || r.productId.toUpperCase();
+      const s = document.createElement('span');
+      s.textContent = 'v' + r.version;
+      d.appendChild(s);
+      box.appendChild(d);
+    }
+  }).catch(() => {});
+</script>
+</body>
+</html>
