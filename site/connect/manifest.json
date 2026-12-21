@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "channel": "stable",
-  "updated": "2026-12-21T12:34:47Z",
+  "updated": "2026-12-21T12:50:06Z",
   "releases": [
     {
       "productId": "backdraft",
@@ -23,8 +23,8 @@
       "architecture": "universal",
       "format": "",
       "installerUrl": "https://github.com/kreamart-art/krmx-updates/releases/download/connect-1.1.0/KRMX-CONNECT-1.1.0-mac.zip",
-      "size": 27320575,
-      "sha256": "4f63606797437ae8e4e467ba13dd34ae87303c8fa43f825a2e8ee0ed94895fc6",
+      "size": 27321999,
+      "sha256": "1c5ee1a8c8c8b0a2a326a5301453836052e03423bc0d1356fa29370274985586",
       "signature": "adhoc",
       "minimumSystem": "macOS 10.15",
       "releaseNotes": "CONNECT installeert en updatet nu zelf de KRMX AUDIO-plugins, en zichzelf.\nAlles universeel: Intel en Apple Silicon."
