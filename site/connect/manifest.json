@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "channel": "stable",
-  "updated": "2026-12-22T09:30:02Z",
+  "updated": "2026-12-22T10:39:44Z",
   "releases": [
     {
       "productId": "backdraft",
@@ -18,16 +18,16 @@
     },
     {
       "productId": "connect",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "platform": "macOS",
       "architecture": "universal",
       "format": "",
-      "installerUrl": "https://github.com/kreamart-art/krmx-updates/releases/download/connect-1.1.0/KRMX-CONNECT-1.1.0-mac.zip",
-      "size": 27321999,
-      "sha256": "1c5ee1a8c8c8b0a2a326a5301453836052e03423bc0d1356fa29370274985586",
+      "installerUrl": "https://github.com/kreamart-art/krmx-updates/releases/download/connect-1.2.0/KRMX-CONNECT-1.2.0-mac.zip",
+      "size": 27332321,
+      "sha256": "11ab5e14742ed9341e0eeaf76e6e65d662919161c54bfe20117ef7f276119e26",
       "signature": "adhoc",
       "minimumSystem": "macOS 10.15",
-      "releaseNotes": "CONNECT installeert en updatet nu zelf de KRMX AUDIO-plugins, en zichzelf.\nAlles universeel: Intel en Apple Silicon."
+      "releaseNotes": "CONNECT installeert updates van je KRMX AUDIO-plugins nu zelf, zolang CONNECT openstaat. Staat er een DAW open, dan wacht hij tot die dicht is.\nUitzetten kan bij Updates, met de schakelaar Install automatically. Wat er nieuw is lees je daar bij Release notes.\nPAUSE en CANCEL op de pagina Downloads werken weer."
     },
     {
       "productId": "forge",
