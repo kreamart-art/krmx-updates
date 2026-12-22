@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "channel": "stable",
-  "updated": "2026-12-22T11:26:58Z",
+  "updated": "2026-12-22T13:00:15Z",
   "releases": [
     {
       "productId": "backdraft",
@@ -18,16 +18,16 @@
     },
     {
       "productId": "connect",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "platform": "macOS",
       "architecture": "universal",
       "format": "",
-      "installerUrl": "https://github.com/kreamart-art/krmx-updates/releases/download/connect-1.2.0/KRMX-CONNECT-1.2.0-mac.zip",
-      "size": 27332321,
-      "sha256": "11ab5e14742ed9341e0eeaf76e6e65d662919161c54bfe20117ef7f276119e26",
+      "installerUrl": "https://github.com/kreamart-art/krmx-updates/releases/download/connect-1.2.1/KRMX-CONNECT-1.2.1-mac.zip",
+      "size": 27370621,
+      "sha256": "5207e315c9b75d4a13d33f4a87c444fd60274dfe4945a96be7bbf1d800c59d58",
       "signature": "adhoc",
       "minimumSystem": "macOS 10.15",
-      "releaseNotes": "CONNECT installeert updates van je KRMX AUDIO-plugins nu zelf, zolang CONNECT openstaat. Staat er een DAW open, dan wacht hij tot die dicht is.\nUitzetten kan bij Updates, met de schakelaar Install automatically. Wat er nieuw is lees je daar bij Release notes.\nPAUSE en CANCEL op de pagina Downloads werken weer."
+      "releaseNotes": "De ronde knop op de pagina Preset Bridge is vernieuwd. Klik erop om je presets om te zetten, net als met Convert & Export. Aan de ring zie je of hij bezig is, klaar is of een fout vond.\nSinds 1.2.0: CONNECT installeert updates van je KRMX AUDIO-plugins zelf, zolang CONNECT openstaat. Staat er een DAW open, dan wacht hij tot die dicht is. Uitzetten kan bij Updates, met de schakelaar Install automatically."
     },
     {
       "productId": "forge",
