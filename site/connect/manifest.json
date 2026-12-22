@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "channel": "stable",
-  "updated": "2026-12-22T13:00:15Z",
+  "updated": "2026-12-22T16:04:07Z",
   "releases": [
     {
       "productId": "backdraft",
@@ -18,16 +18,16 @@
     },
     {
       "productId": "connect",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "platform": "macOS",
       "architecture": "universal",
       "format": "",
-      "installerUrl": "https://github.com/kreamart-art/krmx-updates/releases/download/connect-1.2.1/KRMX-CONNECT-1.2.1-mac.zip",
-      "size": 27370621,
-      "sha256": "5207e315c9b75d4a13d33f4a87c444fd60274dfe4945a96be7bbf1d800c59d58",
+      "installerUrl": "https://github.com/kreamart-art/krmx-updates/releases/download/connect-1.3.0/KRMX-CONNECT-1.3.0-mac.zip",
+      "size": 27374557,
+      "sha256": "605a23957c8d64a7226f786da85bab338608272b876deb5787106ddc7d176ebe",
       "signature": "adhoc",
       "minimumSystem": "macOS 10.15",
-      "releaseNotes": "De ronde knop op de pagina Preset Bridge is vernieuwd. Klik erop om je presets om te zetten, net als met Convert & Export. Aan de ring zie je of hij bezig is, klaar is of een fout vond.\nSinds 1.2.0: CONNECT installeert updates van je KRMX AUDIO-plugins zelf, zolang CONNECT openstaat. Staat er een DAW open, dan wacht hij tot die dicht is. Uitzetten kan bij Updates, met de schakelaar Install automatically."
+      "releaseNotes": "Je KRMX AUDIO-plugins heten voortaan gewoon bij hun naam: PULSE, ORIGIN, FORGE, ROOT, MOUTH en POCKET, zonder KRMX ervoor. CONNECT installeert de nieuwe versies en haalt de oude weg, dus je ziet elke plugin maar een keer.\nJe projecten blijven werken en je presets gaan mee."
     },
     {
       "productId": "forge",
