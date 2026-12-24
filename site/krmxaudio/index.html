@@ -159,6 +159,14 @@
   .card .foot .v { color: var(--text); }
   .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2; background: var(--c); box-shadow: 0 0 18px var(--c); opacity: .85; }
   .card[hidden] { display: none; }
+  .card .new { position: absolute; z-index: 2; top: 14px; right: 14px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase;
+               color: #fff; background: rgba(5,5,6,.78); border: 1px solid var(--c); padding: 5px 10px; border-radius: 999px; }
+
+  /* FLUX: announced, not online */
+  .soon { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px;
+          font-family: var(--mono); font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--text); }
+  .soon::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ffcf45; }
+  .shot.flux img { aspect-ratio: 1920 / 1054; }
 
   /* install */
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 56px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
@@ -205,7 +213,7 @@
       <a href="#werkruimtes">Werkruimtes</a>
       <a href="#plugins">Plugins</a>
       <a href="#installeren">Installeren</a>
-      <a class="btn dl" href="https://github.com/kreamart-art/krmx-updates/releases/download/connect-1.3.0/KRMX-CONNECT-1.3.0-Installer.dmg">Download</a>
+      <a class="btn dl" href="https://github.com/kreamart-art/krmx-updates/releases/download/connect-1.4.0/KRMX-CONNECT-1.4.0-Installer.dmg">Download</a>
     </nav>
   </div>
 </header>
@@ -218,13 +226,13 @@
       <h1>De centrale hub van je studio</h1>
       <p class="lead">Koppel je hardware, zet presets om tussen DAW's en installeer alle KRMX-plugins vanuit één app. CONNECT houdt ze daarna zelf up-to-date, en zichzelf ook.</p>
       <div class="cta">
-        <a class="btn dl" href="https://github.com/kreamart-art/krmx-updates/releases/download/connect-1.3.0/KRMX-CONNECT-1.3.0-Installer.dmg">
+        <a class="btn dl" href="https://github.com/kreamart-art/krmx-updates/releases/download/connect-1.4.0/KRMX-CONNECT-1.4.0-Installer.dmg">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>
           Download voor macOS
         </a>
         <a class="btn ghost" href="#plugins">Bekijk de plugins</a>
       </div>
-      <p class="meta"><span class="ver">Versie 1.3.0</span> · Apple Silicon en Intel · macOS 10.15 of nieuwer</p>
+      <p class="meta"><span class="ver">Versie 1.4.0</span> · Apple Silicon en Intel · macOS 10.15 of nieuwer</p>
     </div>
     <div class="stage" id="stage">
       <div class="screen"><img src="img/selector.webp" alt="KRMX CONNECT opent met de keuze tussen de werkruimtes Studio en Products" width="1672" height="941"></div>
@@ -305,7 +313,7 @@
           <div><b>Updates en Downloads</b><span>Nieuwe versies installeren vanzelf zolang CONNECT openstaat. Uitzetten kan met een schakelaar.</span></div>
         </div>
       </div>
-      <div class="shot reveal"><img src="img/products.webp" alt="De werkruimte Products met alle KRMX-plugins en hun versies" loading="lazy" width="1672" height="941"></div>
+      <div class="shot reveal"><img src="img/products.webp?v=1.4.0" alt="De werkruimte Products met alle KRMX-plugins en hun versies" loading="lazy" width="1672" height="941"></div>
     </div>
   </section>
 
@@ -313,8 +321,8 @@
     <div class="wrap">
       <div class="reveal">
         <p class="eyebrow">De collectie</p>
-        <h2>Tien plugins. Allemaal via CONNECT.</h2>
-        <p class="lead">Elke plugin komt als AU, VST3 en losse app, gebouwd voor Apple Silicon en Intel. Installeren en bijwerken gaat vanuit de werkruimte Products.</p>
+        <h2>Zestien plugins. Allemaal via CONNECT.</h2>
+        <p class="lead">Elke plugin komt als AU en VST3, de meeste ook als losse app, gebouwd voor Apple Silicon en Intel. Installeren en bijwerken gaat vanuit de werkruimte Products.</p>
       </div>
       <div class="filters reveal" role="group" aria-label="Filter op soort">
         <button type="button" data-f="all" aria-pressed="true">Alles</button>
@@ -323,6 +331,18 @@
         <button type="button" data-f="tool" aria-pressed="false">Tools</button>
       </div>
       <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="flux">
+    <div class="wrap feature">
+      <div class="copy reveal">
+        <p class="eyebrow">Binnenkort</p>
+        <h2>FLUX. De DAW van dezelfde maker.</h2>
+        <p class="lead">Een eigen studio om in op te nemen, te arrangeren en te mixen. Er wordt nog aan gebouwd. Zodra FLUX uitkomt, installeer je hem vanuit CONNECT.</p>
+        <p class="soon">Nog niet online</p>
+      </div>
+      <div class="shot flux reveal"><img src="img/flux.webp" alt="FLUX met de arrangeerpagina en de bibliotheek" loading="lazy" width="1920" height="1054"></div>
     </div>
   </section>
 
@@ -347,12 +367,12 @@
       <p class="eyebrow">KRMX CONNECT</p>
       <h2>Alles van KRMX.<br>Eén plek.</h2>
       <div class="cta">
-        <a class="btn dl" href="https://github.com/kreamart-art/krmx-updates/releases/download/connect-1.3.0/KRMX-CONNECT-1.3.0-Installer.dmg">
+        <a class="btn dl" href="https://github.com/kreamart-art/krmx-updates/releases/download/connect-1.4.0/KRMX-CONNECT-1.4.0-Installer.dmg">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>
           Download voor macOS
         </a>
       </div>
-      <p class="meta"><span class="ver">Versie 1.3.0</span> · Apple Silicon en Intel · macOS 10.15 of nieuwer</p>
+      <p class="meta"><span class="ver">Versie 1.4.0</span> · Apple Silicon en Intel · macOS 10.15 of nieuwer</p>
     </div>
   </div>
 </main>
@@ -370,6 +390,12 @@
     { id: "smplr",     name: "SMPLR",     kind: "instrument", label: "Sample slicer",      c: "#ff2d45", text: "Hakt een sample in tot 64 speelbare stukken. Met BPM-sync, vinyl- en stretchmodus en acht losse uitgangen." },
     { id: "origin",    name: "ORIGIN",    kind: "instrument", label: "Hybride sampler",    c: "#8b5cff", text: "Vang elk geluid en speel het als instrument. Sampler en synthesizer in één." },
     { id: "synr",      name: "SYNR",      kind: "instrument", label: "Synthesizer",        c: "#ff3a6e", text: "De synthesizer van de KRMX-collectie, voor bassen, leads en pads." },
+    { id: "velvet",    name: "VELVET",    kind: "instrument", label: "Hybride instrument", c: "#ff9d5c", isNew: true, text: "Opnames, synthese en fysieke modellen in één instrument, met 350 presets. De opnames zijn gratis en voeg je los toe, de rest speelt meteen.", min: "vanaf macOS 11" },
+    { id: "inflection", name: "INFLECTION", kind: "effect",   label: "Zang en toonhoogte", c: "#1fe0e8", isNew: true, text: "Zet een stem op toon en laat de manier van zingen heel. Live, of noot voor noot in de studiopagina." },
+    { id: "opto",      name: "OPTO",      kind: "effect",     label: "Optische compressor", c: "#e0b070", isNew: true, app: false, text: "Vloeiende, rustige compressie voor stem en bas. Classic of Intelligent." },
+    { id: "fet",       name: "FET",       kind: "effect",     label: "FET-compressor",     c: "#9fb4c8", isNew: true, app: false, text: "Snelle compressie met karakter, voor drums en stemmen die vooraan moeten staan." },
+    { id: "glue",      name: "GLUE",      kind: "effect",     label: "Buscompressor",      c: "#6fa8dc", isNew: true, app: false, text: "Houdt een groep of een hele mix bij elkaar. Classic of Intelligent." },
+    { id: "monarch",   name: "MONARCH",   kind: "effect",     label: "Buizencompressor",   c: "#d0453a", isNew: true, app: false, text: "Buizencompressie voor bussen en masters, waarbij de kleur meebeweegt met de compressie." },
     { id: "forge",     name: "FORGE",     kind: "effect",     label: "Analoge kleur",      c: "#ff7a1a", text: "Maakt vlak digitaal geluid warm en levendig: een analoge kern, een ruisbed en vier macro's." },
     { id: "mic-lab",   name: "MIC LAB",   kind: "effect",     label: "Microfoonmodellen",  c: "#ffb547", text: "Laat je microfoon klinken als een andere microfoon, in realtime." },
     { id: "mouth",     name: "MOUTH",     kind: "effect",     label: "Talkbox",            c: "#ff5470", text: "Je stem of MIDI vormt een synth door een mond: klinkers, formanten, toonhoogte en beweging." },
@@ -386,8 +412,9 @@
     a.innerHTML =
       '<div class="pic"><img src="img/' + p.id + '.webp" alt="" loading="lazy" width="1240" height="698"></div>' +
       '<div class="body"><div class="kind"></div><h3></h3><p></p>' +
-      '<div class="foot"><span>AU · VST3 · App</span><span class="v" data-id="' + p.id + '"></span></div></div>';
+      '<div class="foot"><span>AU · VST3' + (p.app === false ? '' : ' · App') + (p.min ? ' · ' + p.min : '') + '</span><span class="v" data-id="' + p.id + '"></span></div></div>';
     a.querySelector(".kind").textContent = p.label;
+    if (p.isNew) a.querySelector(".pic").insertAdjacentHTML("beforeend", '<span class="new">Nieuw</span>');
     a.querySelector("h3").textContent = p.name;
     a.querySelector("p").textContent = p.text;
     a.querySelector("img").alt = p.name + ", " + p.label;
