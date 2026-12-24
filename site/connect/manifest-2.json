@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "channel": "stable",
-  "updated": "2026-12-24T16:00:50Z",
+  "updated": "2026-12-24T20:56:49Z",
   "releases": [
     {
       "productId": "backdraft",
@@ -18,16 +18,16 @@
     },
     {
       "productId": "connect",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "platform": "macOS",
       "architecture": "universal",
       "format": "",
-      "installerUrl": "https://github.com/kreamart-art/krmx-updates/releases/download/connect-1.4.0/KRMX-CONNECT-1.4.0-mac.zip",
-      "size": 30738813,
-      "sha256": "e82874d7dd9d52e5acea2a642e6bfac38e181ea9b6a577e0f493ef5b7d20d1e6",
+      "installerUrl": "https://github.com/kreamart-art/krmx-updates/releases/download/connect-1.4.1/KRMX-CONNECT-1.4.1-mac.zip",
+      "size": 30204014,
+      "sha256": "5657f0ce6b9e6b57ffda666215ddf3997590f0ef71e136799647c204decf4a31",
       "signature": "adhoc",
       "minimumSystem": "macOS 10.15",
-      "releaseNotes": "Zes nieuwe plugins: VELVET, INFLECTION, OPTO, FET, GLUE en MONARCH. Je vindt ze bij PRODUCTS > Discover en ze krijgen daarna vanzelf updates.\nProducten die nog niet uit zijn, zoals FLUX, staan er nu bij als Not online yet.\nHersteld: Preset Bridge zag de eigen plugins van Logic aan voor ontbrekende Audio Units."
+      "releaseNotes": "SYNR staat niet meer in de lijst: die hoort bij FLUX. Staat hij al op je Mac, dan blijft hij gewoon staan.\nZes nieuwe plugins: VELVET, INFLECTION, OPTO, FET, GLUE en MONARCH. Je vindt ze bij PRODUCTS > Discover en ze krijgen daarna vanzelf updates.\nProducten die nog niet uit zijn, zoals FLUX, staan er nu bij als Not online yet.\nHersteld: Preset Bridge zag de eigen plugins van Logic aan voor ontbrekende Audio Units."
     },
     {
       "productId": "fet",
@@ -197,19 +197,6 @@
       "signature": "adhoc",
       "minimumSystem": "macOS 10.15",
       "releaseNotes": "Nieuw: STEM. Speel van je sample alleen de zang, drums, bas of de rest, zonder je chops te verliezen. De eerste keer scheidt SMPLR op de achtergrond, op je eigen Mac.\nPLAY TO END stopt nu zodra je de pad of key loslaat."
-    },
-    {
-      "productId": "synr",
-      "version": "1.2.0",
-      "platform": "macOS",
-      "architecture": "universal",
-      "format": "",
-      "installerUrl": "https://github.com/kreamart-art/krmx-updates/releases/download/synr-1.2.0/KRMX-SYNR-1.2.0-mac.zip",
-      "size": 15244608,
-      "sha256": "191abfc8509486aab8a2d0bddf413c57de2be403c53dcd03e65c2f2c57c5b1aa",
-      "signature": "adhoc",
-      "minimumSystem": "macOS 10.15",
-      "releaseNotes": ""
     },
     {
       "productId": "velvet",
